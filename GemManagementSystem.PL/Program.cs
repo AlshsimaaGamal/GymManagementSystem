@@ -1,4 +1,6 @@
 using GymManagementSystem.DAL.Data;
+using GymManagementSystem.DAL.Repository.Implementations;
+using GymManagementSystem.DAL.Repository.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace GymManagementSystem.PL
@@ -16,6 +18,13 @@ namespace GymManagementSystem.PL
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
+
+
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+            builder.Services.AddScoped<ISessionRepository, SessionRepository>();
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
