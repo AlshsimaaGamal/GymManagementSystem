@@ -1,0 +1,44 @@
+﻿using GymManagementSystem.DAL.Entities.Enums;
+using System.ComponentModel.DataAnnotations;
+
+namespace GymManagementSystem.BLL.ViewModels.Trainers
+{
+    public class UpdateTrainerViewModel
+    {
+        [Required(ErrorMessage = "Id is Required")]
+        public int Id { get; set; }
+
+
+        [Required(ErrorMessage = "Email is required.")]
+        [EmailAddress(ErrorMessage = "Invalid email format.")]
+        [StringLength(100, ErrorMessage = "Email must not exceed 100 characters.")]
+        public string Email { get; set; } = null!;
+
+
+        [Required(ErrorMessage = "Phone number is required.")]
+        [RegularExpression(@"^01[0125]\d{8}$", ErrorMessage = "Invalid Egyptian phone number format.")]
+        public string Phone { get; set; } = null!;
+
+
+        [Required(ErrorMessage = "Building Number is required.")]
+        [Range(1, int.MaxValue, ErrorMessage = "Building Number must be a positive integer.")]
+        public int BuildingNumber { get; set; }
+
+
+
+        [Required(ErrorMessage = "Street is required.")]
+        [StringLength(100, ErrorMessage = "Street must not exceed 100 characters.")]
+        public string Streat { get; set; } = null!;
+
+
+        [Required(ErrorMessage = "City is required.")]
+        [StringLength(100, ErrorMessage = "City must not exceed 100 characters.")]
+        public string City { get; set; } = null!;
+
+
+
+        [Required(ErrorMessage = "Specialties is required.")]
+        public Specialties Specialties { get; set; }
+    }
+}
+
