@@ -1,3 +1,5 @@
+using GymManagementSystem.BLL.Services.Implementations;
+using GymManagementSystem.BLL.Services.Interfaces;
 using GymManagementSystem.DAL.Data;
 using GymManagementSystem.DAL.Repository.Implementations;
 using GymManagementSystem.DAL.Repository.Interfaces;
@@ -20,6 +22,7 @@ namespace GymManagementSystem.PL
             });
 
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
 
             var app = builder.Build();
 
