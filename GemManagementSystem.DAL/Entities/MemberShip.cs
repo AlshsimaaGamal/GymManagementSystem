@@ -1,6 +1,6 @@
 ﻿namespace GymManagementSystem.DAL.Entities
 {
-    public class MemberPlan : BaseEntity
+    public class MemberShip : BaseEntity
     {
         public int MemberId { get; set; }
         public Member Member { get; set; } = null!;

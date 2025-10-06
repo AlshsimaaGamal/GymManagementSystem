@@ -7,6 +7,6 @@
 
         public HealthRecord HealthRecord { get; set; } = null!;
         public ICollection<MemberSession> MemberSessions { get; set; } = new List<MemberSession>();
-        public ICollection<MemberPlan> MemberPlans { get; set; } = new List<MemberPlan>();
+        public ICollection<MemberShip> MemberShips { get; set; } = new List<MemberShip>();
     }
 }

@@ -136,33 +136,6 @@ namespace GymManagementSystem.DAL.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("GymManagementSystem.DAL.Entities.MemberPlan", b =>
-                {
-                    b.Property<int>("MemberId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("PlanId")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime>("EndDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime>("StartDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.HasKey("MemberId", "PlanId");
-
-                    b.HasIndex("PlanId");
-
-                    b.ToTable("MemberPlans", null, t =>
-                        {
-                            t.HasCheckConstraint("CheckData", "EndDate > StartDate");
-                        });
-                });
-
             modelBuilder.Entity("GymManagementSystem.DAL.Entities.MemberSession", b =>
                 {
                     b.Property<int>("MemberId")
@@ -188,6 +161,33 @@ namespace GymManagementSystem.DAL.Data.Migrations
                     b.HasIndex("SessionId");
 
                     b.ToTable("MemberSessions", (string)null);
+                });
+
+            modelBuilder.Entity("GymManagementSystem.DAL.Entities.MemberShip", b =>
+                {
+                    b.Property<int>("MemberId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PlanId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("EndDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("MemberId", "PlanId");
+
+                    b.HasIndex("PlanId");
+
+                    b.ToTable("MemberShips", null, t =>
+                        {
+                            t.HasCheckConstraint("CheckData", "EndDate > StartDate");
+                        });
                 });
 
             modelBuilder.Entity("GymManagementSystem.DAL.Entities.Plan", b =>
@@ -385,25 +385,6 @@ namespace GymManagementSystem.DAL.Data.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("GymManagementSystem.DAL.Entities.MemberPlan", b =>
-                {
-                    b.HasOne("GymManagementSystem.DAL.Entities.Member", "Member")
-                        .WithMany("MemberPlans")
-                        .HasForeignKey("MemberId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("GymManagementSystem.DAL.Entities.Plan", "Plan")
-                        .WithMany("MemberPlans")
-                        .HasForeignKey("PlanId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Member");
-
-                    b.Navigation("Plan");
-                });
-
             modelBuilder.Entity("GymManagementSystem.DAL.Entities.MemberSession", b =>
                 {
                     b.HasOne("GymManagementSystem.DAL.Entities.Member", "Member")
@@ -421,6 +402,25 @@ namespace GymManagementSystem.DAL.Data.Migrations
                     b.Navigation("Member");
 
                     b.Navigation("Session");
+                });
+
+            modelBuilder.Entity("GymManagementSystem.DAL.Entities.MemberShip", b =>
+                {
+                    b.HasOne("GymManagementSystem.DAL.Entities.Member", "Member")
+                        .WithMany("MemberShips")
+                        .HasForeignKey("MemberId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GymManagementSystem.DAL.Entities.Plan", "Plan")
+                        .WithMany("MemberShips")
+                        .HasForeignKey("PlanId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Member");
+
+                    b.Navigation("Plan");
                 });
 
             modelBuilder.Entity("GymManagementSystem.DAL.Entities.Session", b =>
@@ -487,14 +487,14 @@ namespace GymManagementSystem.DAL.Data.Migrations
                     b.Navigation("HealthRecord")
                         .IsRequired();
 
-                    b.Navigation("MemberPlans");
-
                     b.Navigation("MemberSessions");
+
+                    b.Navigation("MemberShips");
                 });
 
             modelBuilder.Entity("GymManagementSystem.DAL.Entities.Plan", b =>
                 {
-                    b.Navigation("MemberPlans");
+                    b.Navigation("MemberShips");
                 });
 
             modelBuilder.Entity("GymManagementSystem.DAL.Entities.Session", b =>
