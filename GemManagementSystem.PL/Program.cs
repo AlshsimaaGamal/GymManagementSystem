@@ -1,3 +1,4 @@
+using GymManagementSystem.BLL;
 using GymManagementSystem.BLL.Services.Implementations;
 using GymManagementSystem.BLL.Services.Interfaces;
 using GymManagementSystem.DAL.Data;
@@ -25,6 +26,14 @@ namespace GymManagementSystem.PL
             builder.Services.AddScoped<ISessionRepository, SessionRepository>();
             builder.Services.AddScoped<IMemberService, MemberService>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
+
+
+
+
+            builder.Services.AddAutoMapper(config =>
+            {
+                config.AddProfile(new MappingProfiles());
+            });
 
             var app = builder.Build();
 
