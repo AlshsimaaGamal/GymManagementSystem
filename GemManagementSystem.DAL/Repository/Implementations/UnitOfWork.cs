@@ -8,9 +8,13 @@ namespace GymManagementSystem.DAL.Repository.Implementations
     {
         private readonly AppDbContext _context;
         private readonly Dictionary<Type, object> _repositories = new();
-        public UnitOfWork(AppDbContext context)
+        public ISessionRepository SessionRepository { get; }
+
+
+        public UnitOfWork(AppDbContext context, ISessionRepository sessionRepository)
         {
             _context = context;
+            SessionRepository = sessionRepository;
         }
 
         public IGenericRepository<TEntity> Repository<TEntity>() where TEntity : BaseEntity, new()

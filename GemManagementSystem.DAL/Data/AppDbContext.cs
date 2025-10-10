@@ -21,5 +21,6 @@ namespace GymManagementSystem.DAL.Data
         public DbSet<Plan> Plans { get; set; }
         public DbSet<Category> Categories { get; set; }
         public DbSet<Session> Sessions { get; set; }
+        public DbSet<MemberSession> MemberSessions { get; set; }
     }
 }
