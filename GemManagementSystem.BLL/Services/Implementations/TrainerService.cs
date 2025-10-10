@@ -1,16 +1,19 @@
-﻿using GymManagementSystem.BLL.Services.Interfaces;
+﻿using AutoMapper;
+using GymManagementSystem.BLL.Services.Interfaces;
 using GymManagementSystem.BLL.ViewModels.Trainers;
 using GymManagementSystem.DAL.Entities;
 using GymManagementSystem.DAL.Repository.Interfaces;
 
 namespace GymManagementSystem.BLL.Services.Implementations
 {
-    public class TrainerService: ITrainerService
+    public class TrainerService : ITrainerService
     {
         private readonly IUnitOfWork _unitOfWork;
-        public TrainerService(IUnitOfWork unitOfWork)
+        private readonly IMapper _mapper;
+        public TrainerService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
+            _mapper = mapper;
         }
 
         public TrainerViewModel? GetTrainerDetails(int id)
@@ -18,14 +21,7 @@ namespace GymManagementSystem.BLL.Services.Implementations
             var trainer = _unitOfWork.Repository<Trainer>().GetById(id);
             if (trainer == null)
                 return null;
-            var trainerVM = new TrainerViewModel
-            {
-                Email = trainer.Email,
-                Id = trainer.Id,
-                Name = trainer.Name,
-                Phone = trainer.Phone,
-                Specialty = trainer.Specialties.ToString(),
-            };
+            var trainerVM = _mapper.Map<Trainer, TrainerViewModel>(trainer);
             return trainerVM;
         }
 
@@ -35,14 +31,7 @@ namespace GymManagementSystem.BLL.Services.Implementations
             if (trainers == null || !trainers.Any())
                 return Enumerable.Empty<TrainerViewModel>();
 
-            var trainersVM = trainers.Select(t => new TrainerViewModel
-            {
-                Email = t.Email,
-                Id = t.Id,
-                Name = t.Name,
-                Phone = t.Phone,
-                Specialty = t.Specialties.ToString(),
-            });
+            var trainersVM = _mapper.Map<IEnumerable<Trainer>, IEnumerable<TrainerViewModel>>(trainers);
             return trainersVM;
         }
 
@@ -51,21 +40,7 @@ namespace GymManagementSystem.BLL.Services.Implementations
             if (IsEmailExist(model.Email) || IsPhoneExist(model.Phone))
                 return false;
 
-            var trainer = new Trainer
-            {
-                Name = model.Name,
-                Specialties = model.Specialties,
-                DateOfBirth = model.DateOfBirth,
-                Email = model.Email,
-                Gender = model.Gender,
-                Phone = model.Phone,
-                Address = new Address
-                {
-                    BuildingNumber = model.BuildingNumber,
-                    City = model.City,
-                    Street = model.Streat,
-                },
-            };
+            var trainer = _mapper.Map<CreateTrainerViewModel, Trainer>(model);
             _unitOfWork.Repository<Trainer>().Add(trainer);
             return _unitOfWork.Save() > 0;
         }

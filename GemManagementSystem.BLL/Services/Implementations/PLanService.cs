@@ -1,4 +1,5 @@
-﻿using GymManagementSystem.BLL.Services.Interfaces;
+﻿using AutoMapper;
+using GymManagementSystem.BLL.Services.Interfaces;
 using GymManagementSystem.BLL.ViewModels.Plans;
 using GymManagementSystem.DAL.Entities;
 using GymManagementSystem.DAL.Repository.Interfaces;
@@ -8,25 +9,19 @@ namespace GymManagementSystem.BLL.Services.Implementations
     public class PLanService : IPLanService
     {
         private readonly IUnitOfWork _unitOfWork;
-        public PLanService(IUnitOfWork unitOfWork)
+        private readonly IMapper _mapper;
+        public PLanService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
+            _mapper = mapper;
         }
         public IEnumerable<PlanViewModel> GetAllPlans()
         {
             var plans = _unitOfWork.Repository<Plan>().GetAll();
             if (plans == null || !plans.Any())
                 return Enumerable.Empty<PlanViewModel>();
-            var planViewModels = plans.Select(p => new PlanViewModel
-            {
-                Id = p.Id,
-                Name = p.Name,
-                Description = p.Description,
-                DurationDay = p.DurationDays,
-                Price = p.Price,
-                IsActive = p.IsActive
-            }).ToList();
-            return planViewModels;
+            var plansVM = _mapper.Map<IEnumerable<Plan>, IEnumerable<PlanViewModel>>(plans);
+            return plansVM;
         }
         public PlanViewModel? GetPlanDetails(int planId)
         {
@@ -34,15 +29,7 @@ namespace GymManagementSystem.BLL.Services.Implementations
             if (plan == null)
                 return null;
 
-            var planViewModel = new PlanViewModel
-            {
-                Id = plan.Id,
-                Name = plan.Name,
-                Description = plan.Description,
-                DurationDay = plan.DurationDays,
-                Price = plan.Price,
-                IsActive = plan.IsActive
-            };
+            var planViewModel = _mapper.Map<Plan, PlanViewModel>(plan);
             return planViewModel;
         }
         public bool TogglePlan(int planId)

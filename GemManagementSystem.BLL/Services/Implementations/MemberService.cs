@@ -1,4 +1,5 @@
-﻿using GymManagementSystem.BLL.Services.Interfaces;
+﻿using AutoMapper;
+using GymManagementSystem.BLL.Services.Interfaces;
 using GymManagementSystem.BLL.ViewModels.Members;
 using GymManagementSystem.DAL.Entities;
 using GymManagementSystem.DAL.Repository.Interfaces;
@@ -8,10 +9,12 @@ namespace GymManagementSystem.BLL.Services.Implementations
     public class MemberService : IMemberService
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
 
-        public MemberService(IUnitOfWork unitOfWork)
+        public MemberService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
+            _mapper = mapper;
         }
 
         public bool CreateMember(CreateMemberViewModel memberViewModel)
@@ -19,28 +22,7 @@ namespace GymManagementSystem.BLL.Services.Implementations
             if (IsEmailExist(memberViewModel.Email) || IsPhoneExist(memberViewModel.Phone))
                 return false;
 
-            var member = new Member
-            {
-                Email = memberViewModel.Email,
-                Phone = memberViewModel.Phone,
-                DateOfBirth = memberViewModel.DateOfBirth,
-                Gender = memberViewModel.Gender,
-                Name = memberViewModel.Name,
-                CreatedAt = DateTime.Now,
-                HealthRecord = new HealthRecord
-                {
-                    Weight = memberViewModel.Weight,
-                    Height = memberViewModel.Height,
-                    BloodType = memberViewModel.BloodType,
-                    Note = memberViewModel.Note,
-                },
-                Address = new Address
-                {
-                    BuildingNumber = memberViewModel.BuildingNumber,
-                    Street = memberViewModel.Streat,
-                    City = memberViewModel.City
-                }
-            };
+            var member = _mapper.Map<CreateMemberViewModel, Member>(memberViewModel);
             _unitOfWork.Repository<Member>().Add(member);
             return _unitOfWork.Save() > 0;
         }
@@ -65,35 +47,16 @@ namespace GymManagementSystem.BLL.Services.Implementations
             if (members == null || !members.Any())
                 return Enumerable.Empty<MemberViewModel>();
 
-            var membersVM = members.Select(x => new MemberViewModel
-            {
-                Id = x.Id,
-                Name = x.Name,
-                Email = x.Email,
-                Phone = x.Phone,
-                Photo = x.PhotoUrl,
-                Gender = x.Gender.ToString(),
-            });
+            var membersVM = _mapper.Map<IEnumerable<Member>, IEnumerable<MemberViewModel>>(members);
             return membersVM;
+
         }
         public MemberViewModel? GetMemberDetails(int id)
         {
             var member = _unitOfWork.Repository<Member>().GetById(id);
             if (member == null)
                 return null;
-
-            var memberVM = new MemberViewModel
-            {
-                Id = member.Id,
-                Name = member.Name,
-                Email = member.Email,
-                Phone = member.Phone,
-                Photo = member.PhotoUrl,
-                Gender = member.Gender.ToString(),
-                DateOfBirth = member.DateOfBirth.ToShortDateString(),
-                Address = $"{member.Address.BuildingNumber} - {member.Address.Street} - {member.Address.City}"
-            };
-
+            var memberVM = _mapper.Map<Member, MemberViewModel>(member);
             var activeMemberShip = _unitOfWork.Repository<MemberShip>().GetAll()
                         .Where(x => x.MemberId == id && x.EndDate >= DateTime.Now)
                         .FirstOrDefault();
@@ -114,14 +77,7 @@ namespace GymManagementSystem.BLL.Services.Implementations
             if (healthRecord == null)
                 return null;
 
-            var healthRecordVM = new HealthRecordViewModel
-            {
-                Id = healthRecord.Id,
-                Weight = healthRecord.Weight,
-                Height = healthRecord.Height,
-                BloodType = healthRecord.BloodType,
-                Note = healthRecord.Note
-            };
+            var healthRecordVM = _mapper.Map<HealthRecord, HealthRecordViewModel>(healthRecord);
             return healthRecordVM;
         }
         public bool UpdateMember(int memberId, UpdateMemberViewModel memberViewModel)

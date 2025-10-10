@@ -1,5 +1,8 @@
 ﻿using AutoMapper;
+using GymManagementSystem.BLL.ViewModels.Members;
+using GymManagementSystem.BLL.ViewModels.Plans;
 using GymManagementSystem.BLL.ViewModels.Sessions;
+using GymManagementSystem.BLL.ViewModels.Trainers;
 using GymManagementSystem.DAL.Entities;
 
 namespace GymManagementSystem.BLL
@@ -8,13 +11,64 @@ namespace GymManagementSystem.BLL
     {
         public MappingProfiles()
         {
+            #region Session
             CreateMap<Session, SessionViewModel>()
                 .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category.CategoryName))
                 .ForMember(dest => dest.TrainerName, opt => opt.MapFrom(src => src.Trainer.Name))
                 .ForMember(dest => dest.AvailableSlots, opt => opt.Ignore());
 
             CreateMap<Session, CreateSessionViewModel>().ReverseMap();
+            #endregion
 
+            #region Plan
+            CreateMap<Plan, PlanViewModel>().ReverseMap();
+            #endregion
+
+            #region Trainer
+            CreateMap<Trainer, TrainerViewModel>().ReverseMap()
+                .ForMember(dest => dest.Specialties, opt => opt.MapFrom(src => src.Specialty.ToString()));
+
+            CreateMap<CreateTrainerViewModel, Trainer>()
+               .ForMember(dest => dest.Address, opt => opt.MapFrom(src => new Address
+               {
+                   BuildingNumber = src.BuildingNumber,
+                   Street = src.Streat,
+                   City = src.City
+               }));
+            #endregion
+
+            #region Health Record
+            CreateMap<HealthRecord, HealthRecordViewModel>().ReverseMap();
+            #endregion
+
+            #region Member
+
+            CreateMap<Member, MemberViewModel>()
+                .ForMember(dest => dest.PlanName, opt => opt.Ignore())
+                .ForMember(dest => dest.MemberShipEndDate, opt => opt.Ignore())
+                .ForMember(dest => dest.MemberShipStartDate, opt => opt.Ignore())
+                .ForMember(dest => dest.Photo, opt => opt.MapFrom(src => src.PhotoUrl))
+                .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Gender.ToString()))
+                .ForMember(dest => dest.DateOfBirth, opt => opt.MapFrom(src => src.DateOfBirth.ToShortDateString()))
+                .ForMember(dest => dest.Address, opt => opt.MapFrom(src => src.Address != null ? $"{src.Address.BuildingNumber} - {src.Address.Street} - {src.Address.City}" : null));
+
+
+            CreateMap<CreateMemberViewModel, Member>()
+               .ForMember(dest => dest.HealthRecord, opt => opt.MapFrom(src => new HealthRecord
+               {
+                   Weight = src.Weight,
+                   Height = src.Height,
+                   BloodType = src.BloodType,
+                   Note = src.Note
+               }))
+               .ForMember(dest => dest.Address, opt => opt.MapFrom(src => new Address
+               {
+                   BuildingNumber = src.BuildingNumber,
+                   Street = src.Streat,
+                   City = src.City
+               }));
+            #endregion
         }
+
     }
 }
