@@ -29,7 +29,6 @@ namespace GymManagementSystem.PL
 
 
 
-
             builder.Services.AddAutoMapper(config =>
             {
                 config.AddProfile(new MappingProfiles());
@@ -37,13 +36,19 @@ namespace GymManagementSystem.PL
 
             var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Home/Error");
                 // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
+
+
+            using var scope = app.Services.CreateScope();
+            var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            if (context.Database.GetPendingMigrations().Any())
+                context.Database.Migrate();
+            AppDbContextSeeding.SeesData(context);
 
             app.UseHttpsRedirection();
             app.UseStaticFiles();
