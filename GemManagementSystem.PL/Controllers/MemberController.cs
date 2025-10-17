@@ -1,0 +1,21 @@
+﻿using GymManagementSystem.BLL.Services.Interfaces;
+using Microsoft.AspNetCore.Mvc;
+
+namespace GymManagementSystem.PL.Controllers
+{
+    public class MemberController : Controller
+    {
+        private readonly IMemberService _memberService;
+
+        public MemberController(IMemberService memberService)
+        {
+            _memberService = memberService;
+        }
+
+        public IActionResult Index()
+        {
+            var memberVM = _memberService.GetAllMember();
+            return View(memberVM);
+        }
+    }
+}
