@@ -23,5 +23,10 @@ namespace GymManagementSystem.PL.Controllers
             var memberVM = _memberService.GetMemberDetails(id);
             return View(memberVM);
         }
+        public IActionResult HealthRecordDetails(int id)
+        {
+            var memberVM = _memberService.GetMemberHealthRecord(id);
+            return View(memberVM);
+        }
     }
 }
