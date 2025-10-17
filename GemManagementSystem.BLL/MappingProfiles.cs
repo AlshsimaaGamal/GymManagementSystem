@@ -53,6 +53,20 @@ namespace GymManagementSystem.BLL
                 .ForMember(dest => dest.Address, opt => opt.MapFrom(src => src.Address != null ? $"{src.Address.BuildingNumber} - {src.Address.Street} - {src.Address.City}" : null));
 
 
+            CreateMap<Member, UpdateMemberViewModel>()
+                .ForMember(dest => dest.MemberId, opt => opt.MapFrom(src => src.Id))
+                .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Name))
+                .ForMember(dest => dest.Photo, opt => opt.MapFrom(src => src.PhotoUrl))
+                .ForMember(dest => dest.Email, opt => opt.MapFrom(src => src.Email))
+                .ForMember(dest => dest.Phone, opt => opt.MapFrom(src => src.Phone))
+                .ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(src =>
+                    src.Address != null ? src.Address.BuildingNumber : 0))
+                .ForMember(dest => dest.Streat, opt => opt.MapFrom(src =>
+                    src.Address != null ? src.Address.Street : string.Empty))
+                .ForMember(dest => dest.City, opt => opt.MapFrom(src =>
+                    src.Address != null ? src.Address.City : string.Empty));
+
+
             CreateMap<CreateMemberViewModel, Member>()
                .ForMember(dest => dest.HealthRecord, opt => opt.MapFrom(src => new HealthRecord
                {

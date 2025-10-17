@@ -80,16 +80,30 @@ namespace GymManagementSystem.BLL.Services.Implementations
             var healthRecordVM = _mapper.Map<HealthRecord, HealthRecordViewModel>(healthRecord);
             return healthRecordVM;
         }
+
+        public UpdateMemberViewModel? GetMemberToUpdate(int memberId)
+        {
+            var member = _unitOfWork.Repository<Member>().GetById(memberId);
+            if (member == null)
+                return null;
+
+            var updateModel = _mapper.Map<UpdateMemberViewModel>(member);
+            return updateModel;
+        }
+
         public bool UpdateMember(int memberId, UpdateMemberViewModel memberViewModel)
         {
             var member = _unitOfWork.Repository<Member>().GetById(memberId);
             if (member == null)
                 return false;
 
-            if (member.Email != memberViewModel.Email && IsEmailExist(memberViewModel.Email))
-                return false;
+            var emailExist = _unitOfWork.Repository<Member>().GetAll()
+                .Where(x => x.Email == memberViewModel.Email && x.Id != memberId);
 
-            if (member.Phone != memberViewModel.Phone && IsPhoneExist(memberViewModel.Phone))
+            var phoneExist = _unitOfWork.Repository<Member>().GetAll()
+                .Where(x => x.Phone == memberViewModel.Phone && x.Id != memberId);
+
+            if (emailExist.Any() || phoneExist.Any())
                 return false;
 
             member.Email = memberViewModel.Email;

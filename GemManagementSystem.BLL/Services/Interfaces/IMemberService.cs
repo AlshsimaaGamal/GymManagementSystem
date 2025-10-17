@@ -6,6 +6,7 @@ namespace GymManagementSystem.BLL.Services.Interfaces
     {
         IEnumerable<MemberViewModel> GetAllMember();
         MemberViewModel? GetMemberDetails(int memberId);
+        UpdateMemberViewModel? GetMemberToUpdate(int memberId);
         HealthRecordViewModel? GetMemberHealthRecord(int memberId);
         bool CreateMember(CreateMemberViewModel memberViewModel);
         bool DeleteMember(int memberId);

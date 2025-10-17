@@ -52,5 +52,31 @@ namespace GymManagementSystem.PL.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        public IActionResult Edit(int id)
+        {
+            var memberToUpdate = _memberService.GetMemberToUpdate(id);
+            if (memberToUpdate == null)
+            {
+                TempData["ErrorMessage"] = "Member Not Found";
+                return View(nameof(Index));
+            }
+            return View(memberToUpdate);
+        }
+
+        [HttpPost]
+        public IActionResult Edit(int id, UpdateMemberViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                ModelState.AddModelError("ValidError", "One or more validation is field, Please try again");
+                return View(nameof(Edit), model);
+            }
+            bool isUpdated = _memberService.UpdateMember(id, model);
+            if (isUpdated)
+                TempData["SuccessMessage"] = "Member Updated Successfully";
+            else
+                TempData["ErrorMessage"] = "Field To Updated Member,Check Email Or Phone";
+            return RedirectToAction(nameof(Index));
+        }
     }
 }
