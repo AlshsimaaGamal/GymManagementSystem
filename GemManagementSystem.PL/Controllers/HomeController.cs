@@ -1,4 +1,5 @@
 using GemManagementSystem.PL.Models;
+using GymManagementSystem.BLL.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
@@ -6,16 +7,16 @@ namespace GymManagementSystem.PL.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
-
-        public HomeController(ILogger<HomeController> logger)
+        private readonly IAnalyticsService _analyticsService;
+        public HomeController(IAnalyticsService analyticsService)
         {
-            _logger = logger;
+            _analyticsService = analyticsService;
         }
 
         public IActionResult Index()
         {
-            return View();
+            var vm = _analyticsService.GetAnalyticsData();
+            return View(vm);
         }
 
         public IActionResult Privacy()

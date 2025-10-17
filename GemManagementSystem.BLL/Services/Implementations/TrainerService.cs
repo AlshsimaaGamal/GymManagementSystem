@@ -71,6 +71,7 @@ namespace GymManagementSystem.BLL.Services.Implementations
 
             var hasActiveSessions = _unitOfWork.Repository<Session>()
                 .GetAll().Any(ts => ts.TrainerId == trainerId);
+
             if (hasActiveSessions)
                 return false;
 
