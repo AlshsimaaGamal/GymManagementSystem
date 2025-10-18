@@ -35,6 +35,17 @@ namespace GymManagementSystem.BLL.Services.Implementations
             return trainersVM;
         }
 
+
+        public UpdateTrainerViewModel? GetTrainerToUpdate(int trainerId)
+        {
+            var trainer = _unitOfWork.Repository<Trainer>().GetById(trainerId);
+            if (trainer == null)
+                return null;
+
+            var model = _mapper.Map<UpdateTrainerViewModel>(trainer);
+            return model;
+        }
+
         public bool CreateTrainer(CreateTrainerViewModel model)
         {
             if (IsEmailExist(model.Email) || IsPhoneExist(model.Phone))

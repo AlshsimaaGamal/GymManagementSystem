@@ -8,6 +8,7 @@ namespace GymManagementSystem.BLL.ViewModels.Trainers
         [Required(ErrorMessage = "Id is Required")]
         public int Id { get; set; }
 
+        public string? Name { get; set; }
 
         [Required(ErrorMessage = "Email is required.")]
         [EmailAddress(ErrorMessage = "Invalid email format.")]
