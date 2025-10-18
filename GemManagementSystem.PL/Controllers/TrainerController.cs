@@ -17,6 +17,21 @@ namespace GymManagementSystem.PL.Controllers
             var trainersVM = _trainerService.GetAll();
             return View(trainersVM);
         }
+        public IActionResult TrainerDetails(int id)
+        {
+            if (id <= 0)
+            {
+                TempData["ErrorMessage"] = "id can't be negative";
+                return RedirectToAction(nameof(Index));
+            }
+            var trainerVM = _trainerService.GetTrainerDetails(id);
+            if (trainerVM == null)
+            {
+                TempData["ErrorMessage"] = "Trainer not found";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(trainerVM);
+        }
 
     }
 }

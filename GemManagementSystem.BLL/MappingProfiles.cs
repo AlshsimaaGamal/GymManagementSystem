@@ -25,8 +25,10 @@ namespace GymManagementSystem.BLL
             #endregion
 
             #region Trainer
-            CreateMap<Trainer, TrainerViewModel>().ReverseMap()
-                .ForMember(dest => dest.Specialties, opt => opt.MapFrom(src => src.Specialties));
+            CreateMap<Trainer, TrainerViewModel>()
+                .ForMember(dest => dest.Specialties, opt => opt.MapFrom(src => src.Specialties))
+                .ForMember(dest => dest.DateOfBirth, opt => opt.MapFrom(src => src.DateOfBirth.ToShortDateString()))
+                .ForMember(dest => dest.Address, opt => opt.MapFrom(src => src.Address != null ? $"{src.Address.BuildingNumber} - {src.Address.Street} - {src.Address.City}" : null));
 
             CreateMap<CreateTrainerViewModel, Trainer>()
                .ForMember(dest => dest.Address, opt => opt.MapFrom(src => new Address
