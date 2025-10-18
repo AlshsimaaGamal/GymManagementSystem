@@ -78,5 +78,28 @@ namespace GymManagementSystem.PL.Controllers
                 TempData["ErrorMessage"] = "Field To Updated Member,Check Email Or Phone";
             return RedirectToAction(nameof(Index));
         }
+
+        public IActionResult Delete(int id)
+        {
+            if (id <= 0)
+            {
+                TempData["ErrorMessage"] = "Id can't be negative";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(id);
+        }
+
+        [HttpPost]
+        public IActionResult ConfirmDelete(int id)
+        {
+            bool isdDeleted = _memberService.DeleteMember(id);
+            if (!isdDeleted)
+            {
+                TempData["ErrorMessage"] = "Member not found or can't deleted";
+                return RedirectToAction(nameof(Index));
+            }
+            TempData["SuccessMessage"] = "Member deleted successfully";
+            return RedirectToAction(nameof(Index));
+        }
     }
 }
