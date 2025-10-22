@@ -70,6 +70,49 @@ namespace GymManagementSystem.PL.Controllers
             return View(session);
         }
 
+        public IActionResult Edit(int id)
+        {
+            if (id <= 0)
+            {
+                TempData["ErrorMessage"] = "Session Id can't  be negative";
+                return RedirectToAction(nameof(Index));
+            }
+            var session = _sessionService.GetSessionToUpdate(id);
+
+            if (session == null)
+            {
+                TempData["ErrorMessage"] = "Session cannot be updated";
+                return RedirectToAction(nameof(Index));
+            }
+
+            LoadTrainersDropDown();
+            return View(session);
+        }
+
+        [HttpPost]
+        public IActionResult Edit(int id, UpdateSessionViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                LoadTrainersDropDown();
+                return View(model);
+            }
+            var result = _sessionService.UpdateSession(id, model);
+
+            if (result)
+            {
+                TempData["SuccessMessage"] = "Session updated successfully!";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Failed to update session.";
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
+
+
         private void LoadCategoriesDropDown()
         {
             var Categories = _sessionService.GetCategoriesForDropDown();

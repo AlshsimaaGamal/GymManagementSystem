@@ -74,7 +74,14 @@ namespace GymManagementSystem.BLL.Services.Implementations
             _unitOfWork.SessionRepository.Update(session);
             return _unitOfWork.Save() > 0;
         }
+        public UpdateSessionViewModel? GetSessionToUpdate(int sessionId)
+        {
+            var session = _unitOfWork.Repository<Session>().GetById(sessionId);
+            if (!CanUpdateSession(session))
+                return null;
 
+            return _mapper.Map<UpdateSessionViewModel>(session);
+        }
         public IEnumerable<TrainerSelectViewModel> GetTrainersForDropDown()
         {
             var trainers = _unitOfWork.Repository<Trainer>().GetAll();
