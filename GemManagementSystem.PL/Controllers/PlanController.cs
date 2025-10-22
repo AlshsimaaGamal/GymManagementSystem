@@ -31,5 +31,20 @@ namespace GymManagementSystem.PL.Controllers
             }
             return View(plan);
         }
+
+        public IActionResult TogglePlan(int id)
+        {
+            var result = _planService.TogglePlan(id);
+            if (result == false)
+            {
+                TempData["ErrorMessage"] = "Can't Toggle this plan";
+                return RedirectToAction(nameof(Index));
+            }
+            else
+            {
+                TempData["SuccessMessage"] = "Plan Toggle Successfully";
+                return RedirectToAction(nameof(Index));
+            }
+        }
     }
 }
