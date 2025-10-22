@@ -41,7 +41,7 @@ namespace GymManagementSystem.BLL.Services.Implementations
         {
             var sessions = _unitOfWork.SessionRepository.GetAllWithDetails();
             if (sessions == null || !sessions.Any())
-                return new List<SessionViewModel>();
+                return Enumerable.Empty<SessionViewModel>();
 
             var sessionsVM = _mapper.Map<IEnumerable<Session>, IEnumerable<SessionViewModel>>(sessions);
             foreach (var session in sessionsVM)
@@ -74,16 +74,7 @@ namespace GymManagementSystem.BLL.Services.Implementations
             _unitOfWork.SessionRepository.Update(session);
             return _unitOfWork.Save() > 0;
         }
-        public IEnumerable<TrainerSelectViewModel> GetTrainersForDropDown()
-        {
-            var trainers = _unitOfWork.Repository<Trainer>().GetAll();
-            return _mapper.Map<IEnumerable<TrainerSelectViewModel>>(trainers);
-        }
-        public IEnumerable<CategorySelectViewModel> GetCategoriesForDropDown()
-        {
-            var categories = _unitOfWork.Repository<Category>().GetAll();
-            return _mapper.Map<IEnumerable<CategorySelectViewModel>>(categories);
-        }
+
 
         private bool CanCreateSession(CreateSessionViewModel sessionVM)
         {
