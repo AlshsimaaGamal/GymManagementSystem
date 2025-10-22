@@ -18,6 +18,10 @@ namespace GymManagementSystem.BLL
                 .ForMember(dest => dest.AvailableSlots, opt => opt.Ignore());
 
             CreateMap<Session, CreateSessionViewModel>().ReverseMap();
+            CreateMap<Trainer, TrainerSelectViewModel>();
+            CreateMap<Category, CategorySelectViewModel>()
+                    .ForMember(dist => dist.Name, opt => opt.MapFrom(src => src.CategoryName));
+
             #endregion
 
             #region Plan
@@ -93,6 +97,5 @@ namespace GymManagementSystem.BLL
                }));
             #endregion
         }
-
     }
 }

@@ -9,5 +9,7 @@ namespace GymManagementSystem.BLL.Services.Interfaces
         bool CreateSession(CreateSessionViewModel session);
         bool UpdateSession(int sessionId, UpdateSessionViewModel session);
         bool DeleteSession(int sessionId);
+        IEnumerable<TrainerSelectViewModel> GetTrainersForDropDown();
+        IEnumerable<CategorySelectViewModel> GetCategoriesForDropDown();
     }
 }

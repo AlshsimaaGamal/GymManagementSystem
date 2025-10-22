@@ -75,7 +75,17 @@ namespace GymManagementSystem.BLL.Services.Implementations
             return _unitOfWork.Save() > 0;
         }
 
+        public IEnumerable<TrainerSelectViewModel> GetTrainersForDropDown()
+        {
+            var trainers = _unitOfWork.Repository<Trainer>().GetAll();
+            return _mapper.Map<IEnumerable<TrainerSelectViewModel>>(trainers);
+        }
+        public IEnumerable<CategorySelectViewModel> GetCategoriesForDropDown()
+        {
 
+            var categories = _unitOfWork.Repository<Category>().GetAll();
+            return _mapper.Map<IEnumerable<CategorySelectViewModel>>(categories);
+        }
         private bool CanCreateSession(CreateSessionViewModel sessionVM)
         {
             var categoryExist = _unitOfWork.Repository<Category>().GetById(sessionVM.CategoryId);
