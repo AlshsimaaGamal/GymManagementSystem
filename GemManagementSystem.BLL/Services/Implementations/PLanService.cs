@@ -32,6 +32,16 @@ namespace GymManagementSystem.BLL.Services.Implementations
             var planViewModel = _mapper.Map<Plan, PlanViewModel>(plan);
             return planViewModel;
         }
+        public UpdatePlanViewModel? GetPlanToUpdate(int planId)
+        {
+            var plan = _unitOfWork.Repository<Plan>().GetById(planId);
+            if (plan == null)
+                return null;
+
+            var planViewModel = _mapper.Map<Plan, UpdatePlanViewModel>(plan);
+            return planViewModel;
+        }
+
         public bool TogglePlan(int planId)
         {
             var plan = _unitOfWork.Repository<Plan>().GetById(planId);
@@ -58,7 +68,7 @@ namespace GymManagementSystem.BLL.Services.Implementations
 
             plan.Name = planViewModel.Name;
             plan.Description = planViewModel.Description;
-            plan.DurationDays = planViewModel.DurationDay;
+            plan.DurationDays = planViewModel.DurationDays;
             plan.Price = planViewModel.Price;
             _unitOfWork.Repository<Plan>().Update(plan);
             return _unitOfWork.Save() > 0;

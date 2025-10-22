@@ -22,6 +22,7 @@ namespace GymManagementSystem.BLL
 
             #region Plan
             CreateMap<Plan, PlanViewModel>().ReverseMap();
+            CreateMap<Plan, UpdatePlanViewModel>().ReverseMap();
             #endregion
 
             #region Trainer

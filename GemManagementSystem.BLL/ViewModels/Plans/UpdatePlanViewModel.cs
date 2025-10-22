@@ -18,7 +18,7 @@ namespace GymManagementSystem.BLL.ViewModels.Plans
 
         [Required(ErrorMessage = "Duration in days is required.")]
         [Range(1, 365, ErrorMessage = "Duration must be between 1 and 365 days.")]
-        public int DurationDay { get; set; }
+        public int DurationDays { get; set; }
 
         [Required(ErrorMessage = "Price is required.")]
         [Range(0.01, 1000000000, ErrorMessage = "Price must be greater than zero.")]

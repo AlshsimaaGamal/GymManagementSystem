@@ -6,6 +6,7 @@ namespace GymManagementSystem.BLL.Services.Interfaces
     {
         IEnumerable<PlanViewModel> GetAllPlans();
         PlanViewModel? GetPlanDetails(int planId);
+        UpdatePlanViewModel? GetPlanToUpdate(int planId);
         bool TogglePlan(int planId);
         bool UpdatePlan(int planId, UpdatePlanViewModel planViewModel);
     }
