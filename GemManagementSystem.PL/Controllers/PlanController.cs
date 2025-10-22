@@ -16,5 +16,20 @@ namespace GymManagementSystem.PL.Controllers
             var models = _planService.GetAllPlans();
             return View(models);
         }
+        public IActionResult Details(int id)
+        {
+            if (id <= 0)
+            {
+                TempData["ErrorMessage"] = "Id can't be negative";
+                return RedirectToAction(nameof(Index));
+            }
+            var plan = _planService.GetPlanDetails(id);
+            if (plan == null)
+            {
+                TempData["ErrorMessage"] = "Plan not found";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(plan);
+        }
     }
 }
