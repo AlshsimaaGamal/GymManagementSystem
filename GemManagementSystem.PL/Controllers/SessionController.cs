@@ -111,8 +111,40 @@ namespace GymManagementSystem.PL.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        public IActionResult Delete(int id)
+        {
+            if (id <= 0)
+            {
+                TempData["ErrorMessage"] = "Invalid Session Id";
+                return RedirectToAction(nameof(Index));
+            }
+            var session = _sessionService.GetSessionDetails(id);
 
+            if (session == null)
+            {
+                TempData["ErrorMessage"] = "Session not found.";
+                return RedirectToAction(nameof(Index));
+            }
 
+            ViewBag.SessionId = session.Id;
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult DeleteConfirmed(int id)
+        {
+            var result = _sessionService.DeleteSession(id);
+
+            if (result)
+            {
+                TempData["SuccessMessage"] = "Session deleted successfully!";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Session cannot be deleted";
+            }
+            return RedirectToAction(nameof(Index));
+        }
         private void LoadCategoriesDropDown()
         {
             var Categories = _sessionService.GetCategoriesForDropDown();
