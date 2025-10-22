@@ -41,7 +41,7 @@ namespace GymManagementSystem.BLL.Services.Implementations
         {
             var sessions = _unitOfWork.SessionRepository.GetAllWithDetails();
             if (sessions == null || !sessions.Any())
-                return Enumerable.Empty<SessionViewModel>();
+                return new List<SessionViewModel>();
 
             var sessionsVM = _mapper.Map<IEnumerable<Session>, IEnumerable<SessionViewModel>>(sessions);
             foreach (var session in sessionsVM)
