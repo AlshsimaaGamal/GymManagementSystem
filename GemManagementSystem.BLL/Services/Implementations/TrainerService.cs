@@ -89,8 +89,6 @@ namespace GymManagementSystem.BLL.Services.Implementations
             _unitOfWork.Repository<Trainer>().Delete(trainer);
             return _unitOfWork.Save() > 0;
         }
-
-
         private bool IsEmailExist(string email)
                => _unitOfWork.Repository<Trainer>().GetAll().Any(x => x.Email == email);
         private bool IsPhoneExist(string phone)
