@@ -52,7 +52,23 @@ namespace GymManagementSystem.PL.Controllers
                 return View(model);
             }
         }
+        public IActionResult Details(int id)
+        {
+            if (id <= 0)
+            {
+                TempData["ErrorMessage"] = "Invalid Session Id";
+                return RedirectToAction(nameof(Index));
+            }
+            var session = _sessionService.GetSessionDetails(id);
 
+            if (session == null)
+            {
+                TempData["ErrorMessage"] = "Session not found.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(session);
+        }
 
         private void LoadCategoriesDropDown()
         {
