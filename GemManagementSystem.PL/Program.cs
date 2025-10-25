@@ -2,6 +2,7 @@ using GymManagementSystem.BLL;
 using GymManagementSystem.BLL.Services.Implementations;
 using GymManagementSystem.BLL.Services.Interfaces;
 using GymManagementSystem.DAL.Data;
+using GymManagementSystem.DAL.Data.SeedData;
 using GymManagementSystem.DAL.Entities;
 using GymManagementSystem.DAL.Repository.Implementations;
 using GymManagementSystem.DAL.Repository.Interfaces;
@@ -59,12 +60,21 @@ namespace GymManagementSystem.PL
             }
 
 
+            #region Seed Data
+
             using var scope = app.Services.CreateScope();
             var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
             if (context.Database.GetPendingMigrations().Any())
                 context.Database.Migrate();
             AppDbContextSeeding.SeesData(context);
 
+
+            var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+            UserDataSeeding.SeedData(roleManager, userManager).GetAwaiter().GetResult();
+
+
+            #endregion
             app.UseHttpsRedirection();
             app.UseStaticFiles();
 
