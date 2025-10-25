@@ -2,8 +2,10 @@ using GymManagementSystem.BLL;
 using GymManagementSystem.BLL.Services.Implementations;
 using GymManagementSystem.BLL.Services.Interfaces;
 using GymManagementSystem.DAL.Data;
+using GymManagementSystem.DAL.Entities;
 using GymManagementSystem.DAL.Repository.Implementations;
 using GymManagementSystem.DAL.Repository.Interfaces;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace GymManagementSystem.PL
@@ -21,6 +23,15 @@ namespace GymManagementSystem.PL
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>(configuration =>
+            {
+                configuration.Password.RequiredLength = 6;
+                configuration.Password.RequireDigit = true;
+                configuration.Password.RequireLowercase = true;
+                configuration.Password.RequireUppercase = false;
+                configuration.Password.RequireNonAlphanumeric = false;
+            }).AddEntityFrameworkStores<AppDbContext>();
+
 
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
             builder.Services.AddScoped<ISessionRepository, SessionRepository>();
