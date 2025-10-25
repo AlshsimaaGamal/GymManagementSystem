@@ -67,5 +67,9 @@ namespace GymManagementSystem.PL.Controllers
             await _signInManager.SignOutAsync();
             return RedirectToAction(nameof(Login));
         }
+        public ActionResult AccessDenied()
+        {
+            return View();
+        }
     }
 }
