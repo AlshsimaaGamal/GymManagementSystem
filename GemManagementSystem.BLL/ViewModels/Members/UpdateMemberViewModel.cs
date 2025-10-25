@@ -8,7 +8,7 @@ namespace GymManagementSystem.BLL.ViewModels.Members
         public int MemberId { get; set; }
 
         public string? Name { get; set; }
-        public string? Photo { get; set; }
+        public string? PhotoUrl { get; set; }
 
         [Required(ErrorMessage = "Email is required.")]
         [EmailAddress(ErrorMessage = "Invalid email format.")]

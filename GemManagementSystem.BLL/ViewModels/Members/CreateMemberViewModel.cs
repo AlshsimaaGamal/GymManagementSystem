@@ -1,4 +1,5 @@
 ﻿using GymManagementSystem.DAL.Entities.Enums;
+using Microsoft.AspNetCore.Http;
 using System.ComponentModel.DataAnnotations;
 
 namespace GymManagementSystem.BLL.ViewModels.Members
@@ -8,6 +9,10 @@ namespace GymManagementSystem.BLL.ViewModels.Members
         [Required(ErrorMessage = "Name is required.")]
         [StringLength(100, ErrorMessage = "Name must not exceed 100 characters.")]
         public string Name { get; set; } = null!;
+
+        [Required(ErrorMessage = "Profile photo is required")]
+        [Display(Name = "Profile Photo")]
+        public IFormFile PhotoFile { get; set; } = null!;
 
         [Required(ErrorMessage = "Email is required.")]
         [EmailAddress(ErrorMessage = "Invalid email format.")]

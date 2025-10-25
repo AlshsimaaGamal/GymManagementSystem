@@ -45,11 +45,11 @@
                     @foreach (var member in Model)
                     {
                         <tr>
-                            @if (member.Photo != null)
+                            @if (member.PhotoUrl != null)
                             {
                                 <td>
                                     <span class="avatar">
-                                        <img src="~/images/@member.Photo" alt="Default Avatar" class="rounded-circle"
+                                        <img src="~/images/Members/@member.PhotoUrl" alt="Default Avatar" class="rounded-circle"
                                              style="width: 40px; height: 40px;" />
                                     </span>
                                 </td>

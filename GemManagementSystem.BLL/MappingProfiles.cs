@@ -62,7 +62,7 @@ namespace GymManagementSystem.BLL
                 .ForMember(dest => dest.PlanName, opt => opt.Ignore())
                 .ForMember(dest => dest.MemberShipEndDate, opt => opt.Ignore())
                 .ForMember(dest => dest.MemberShipStartDate, opt => opt.Ignore())
-                .ForMember(dest => dest.Photo, opt => opt.MapFrom(src => src.PhotoUrl))
+                .ForMember(dest => dest.PhotoUrl, opt => opt.MapFrom(src => src.PhotoUrl))
                 .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Gender.ToString()))
                 .ForMember(dest => dest.DateOfBirth, opt => opt.MapFrom(src => src.DateOfBirth.ToShortDateString()))
                 .ForMember(dest => dest.Address, opt => opt.MapFrom(src => src.Address != null ? $"{src.Address.BuildingNumber} - {src.Address.Street} - {src.Address.City}" : null));
@@ -71,7 +71,7 @@ namespace GymManagementSystem.BLL
             CreateMap<Member, UpdateMemberViewModel>()
                 .ForMember(dest => dest.MemberId, opt => opt.MapFrom(src => src.Id))
                 .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Name))
-                .ForMember(dest => dest.Photo, opt => opt.MapFrom(src => src.PhotoUrl))
+                .ForMember(dest => dest.PhotoUrl, opt => opt.MapFrom(src => src.PhotoUrl))
                 .ForMember(dest => dest.Email, opt => opt.MapFrom(src => src.Email))
                 .ForMember(dest => dest.Phone, opt => opt.MapFrom(src => src.Phone))
                 .ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(src =>

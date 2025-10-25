@@ -9,22 +9,37 @@ namespace GymManagementSystem.BLL.Services.Implementations
     public class MemberService : IMemberService
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IAttachmentService _attachmentService;
         private readonly IMapper _mapper;
 
-        public MemberService(IUnitOfWork unitOfWork, IMapper mapper)
+        public MemberService(IUnitOfWork unitOfWork, IMapper mapper, IAttachmentService attachmentService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _attachmentService = attachmentService;
         }
 
         public bool CreateMember(CreateMemberViewModel memberViewModel)
         {
-            if (IsEmailExist(memberViewModel.Email) || IsPhoneExist(memberViewModel.Phone))
-                return false;
+            try
+            {
+                if (IsEmailExist(memberViewModel.Email) || IsPhoneExist(memberViewModel.Phone))
+                    return false;
 
-            var member = _mapper.Map<CreateMemberViewModel, Member>(memberViewModel);
-            _unitOfWork.Repository<Member>().Add(member);
-            return _unitOfWork.Save() > 0;
+
+                var photoPath = _attachmentService.Upload(memberViewModel.PhotoFile, "Members");
+                if (string.IsNullOrEmpty(photoPath))
+                    return false;
+
+                var member = _mapper.Map<CreateMemberViewModel, Member>(memberViewModel);
+                member.PhotoUrl = photoPath;
+                _unitOfWork.Repository<Member>().Add(member);
+                return _unitOfWork.Save() > 0;
+            }
+            catch
+            {
+                return false;
+            }
         }
         public bool DeleteMember(int memberId)
         {
@@ -39,6 +54,7 @@ namespace GymManagementSystem.BLL.Services.Implementations
                 return false;
 
             _unitOfWork.Repository<Member>().Delete(member);
+            _attachmentService.Delete(member?.PhotoUrl ?? "", "Members");
             return _unitOfWork.Save() > 0;
         }
         public IEnumerable<MemberViewModel> GetAllMember()
@@ -80,7 +96,6 @@ namespace GymManagementSystem.BLL.Services.Implementations
             var healthRecordVM = _mapper.Map<HealthRecord, HealthRecordViewModel>(healthRecord);
             return healthRecordVM;
         }
-
         public UpdateMemberViewModel? GetMemberToUpdate(int memberId)
         {
             var member = _unitOfWork.Repository<Member>().GetById(memberId);
@@ -90,7 +105,6 @@ namespace GymManagementSystem.BLL.Services.Implementations
             var updateModel = _mapper.Map<UpdateMemberViewModel>(member);
             return updateModel;
         }
-
         public bool UpdateMember(int memberId, UpdateMemberViewModel memberViewModel)
         {
             var member = _unitOfWork.Repository<Member>().GetById(memberId);
