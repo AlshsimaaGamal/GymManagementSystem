@@ -14,6 +14,18 @@ namespace GymManagementSystem.DAL.Repository.Implementations
             _context = context;
         }
 
+        public IEnumerable<Session> GetAllSessionsWithTrainerAndCategory(Func<Session, bool>? condition = null)
+        {
+            if (condition is null)
+                return _context.Sessions.Include(X => X.Trainer)
+                    .Include(X => X.Category)
+                    .ToList();
+            else
+                return _context.Sessions.Include(X => X.Trainer)
+                    .Include(X => X.Category)
+                    .Where(condition).ToList();
+        }
+
         public IEnumerable<Session> GetAllWithDetails() => _context.Sessions.Include(x => x.Trainer).Include(x => x.Category).ToList();
         public int GetCountOfBookSlots(int sessionId) => _context.MemberSessions.Count(x => x.SessionId == sessionId);
     }
