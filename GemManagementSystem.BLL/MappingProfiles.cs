@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using GymManagementSystem.BLL.ViewModels.Members;
+using GymManagementSystem.BLL.ViewModels.MemberShips;
 using GymManagementSystem.BLL.ViewModels.Plans;
 using GymManagementSystem.BLL.ViewModels.Sessions;
 using GymManagementSystem.BLL.ViewModels.Trainers;
@@ -99,6 +100,22 @@ namespace GymManagementSystem.BLL
 
 
             CreateMap<Member, MemberSelectListViewModel>();
+            #endregion
+
+            #region MemberShip
+            CreateMap<MemberShip, MemberShipForMemberViewModel>()
+                     .ForMember(dist => dist.MemberName, Option => Option.MapFrom(Src => Src.Member.Name))
+                     .ForMember(dist => dist.PlanName, Option => Option.MapFrom(Src => Src.Plan.Name))
+                     .ForMember(dist => dist.StartDate, Option => Option.MapFrom(X => X.CreatedAt));
+
+            CreateMap<MemberShip, MemberShipViewModel>()
+                     .ForMember(dist => dist.MemberName, Option => Option.MapFrom(Src => Src.Member.Name))
+                     .ForMember(dist => dist.PlanName, Option => Option.MapFrom(Src => Src.Plan.Name))
+                                          .ForMember(dist => dist.StartDate, Option => Option.MapFrom(X => X.CreatedAt));
+
+            CreateMap<CreateMemberShipViewModel, MemberShip>();
+            CreateMap<Plan, PlanSelectListViewModel>();
+
             #endregion
         }
     }
