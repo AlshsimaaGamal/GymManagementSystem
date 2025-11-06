@@ -44,6 +44,7 @@ namespace GymManagementSystem.PL
             builder.Services.AddScoped<ISessionService, SessionService>();
             builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
             builder.Services.AddScoped<IAttachmentService, AttachmentService>();
+            builder.Services.AddScoped<IBookingService, BookingService>();
 
 
 

@@ -96,6 +96,9 @@ namespace GymManagementSystem.BLL
                    Street = src.Streat,
                    City = src.City
                }));
+
+
+            CreateMap<Member, MemberSelectListViewModel>();
             #endregion
         }
     }
