@@ -42,7 +42,7 @@ namespace GymManagementSystem.PL.Controllers
             return View();
         }
         [HttpPost]
-        public IActionResult CreateTrainer(CreateTrainerViewModel model)
+        public IActionResult Create(CreateTrainerViewModel model)
         {
             if (!ModelState.IsValid)
             {
