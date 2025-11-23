@@ -8,7 +8,7 @@ using GymManagementSystem.DAL.Repository.Implementations;
 using GymManagementSystem.DAL.Repository.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-
+// All Tasks in this project
 namespace GymManagementSystem.PL
 {
     public class Program
